@@ -20,12 +20,13 @@
 #include "main.h"
 #include "adc.h"
 #include "dma.h"
+#include "dsp.h"
 #include "spi.h"
 #include "gpio.h"
-
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "all_head.h"
+#include "stm32f4xx_hal.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -95,7 +96,6 @@ int main(void)
   /* USER CODE BEGIN 2 */
   ST7789_Init();
   ST7789_Fill(ST7789_BLACK);
-  //测试显示屏幕
   ST7789_DrawString(10, 10, "Hello, World!", ST7789_WHITE, ST7789_BLACK);
   /* USER CODE END 2 */
 
@@ -104,7 +104,8 @@ int main(void)
   while (1)
   {
 
-
+    adc_read();
+    lcd_show();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
