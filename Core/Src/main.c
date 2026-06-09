@@ -95,7 +95,8 @@ int main(void)
   /* USER CODE BEGIN 2 */
   ST7789_Init();
   ST7789_Fill(ST7789_BLACK);
-  
+  //测试显示屏幕
+  ST7789_DrawString(10, 10, "Hello, World!", ST7789_WHITE, ST7789_BLACK);
   /* USER CODE END 2 */
 
   /* Infinite loop */
