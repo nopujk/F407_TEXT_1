@@ -648,3 +648,55 @@ void ST7789_DrawString_Scaled(uint16_t x, uint16_t y, const char *str,
         str++;
     }
 }
+
+/**
+ * @brief  绘制一条线段（Bresenham 算法，调用 ST7789_DrawPixel）
+ * @param  x0, y0 : 起点坐标
+ * @param  x1, y1 : 终点坐标
+ * @param  color   : RGB565 颜色
+ */
+void ST7789_DrawLine(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t color)
+{
+    int16_t dx, dy;          // 差值（带符号，用于判断步进方向）
+    int16_t sx, sy;          // 步进方向（+1 或 -1）
+    int16_t err, e2;         // 误差项
+    int16_t x, y;
+
+    /* 计算水平/垂直差值（取绝对值） */
+    dx = (x1 >= x0) ? (int16_t)(x1 - x0) : (int16_t)(x0 - x1);
+    dy = (y1 >= y0) ? (int16_t)(y1 - y0) : (int16_t)(y0 - y1);
+
+    /* 确定步进方向 */
+    sx = (x0 < x1) ? 1 : -1;
+    sy = (y0 < y1) ? 1 : -1;
+
+    /* 误差初值 */
+    err = dx - dy;
+
+    x = (int16_t)x0;
+    y = (int16_t)y0;
+
+    while (1)
+    {
+        /* 绘制当前点（DrawPixel 已包含边界检查） */
+        ST7789_DrawPixel((uint16_t)x, (uint16_t)y, color);
+
+        /* 如果到达终点，退出 */
+        if (x == (int16_t)x1 && y == (int16_t)y1)
+            break;
+
+        e2 = 2 * err;
+
+        if (e2 > -dy)
+        {
+            err -= dy;
+            x += sx;
+        }
+
+        if (e2 < dx)
+        {
+            err += dx;
+            y += sy;
+        }
+    }
+}

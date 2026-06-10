@@ -13,6 +13,9 @@
 
 #include <ST7789.h>
 #include "dsp.h"
+#include "usb_device.h"
+#include "usbd_cdc_if.h"
+
 
 #endif  
 

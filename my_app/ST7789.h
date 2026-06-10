@@ -24,7 +24,6 @@ void ST7789_DrawPixel(uint16_t x, uint16_t y, uint16_t color);
 void ST7789_DrawImage(uint16_t x, uint16_t y, uint16_t w, uint16_t h, const uint16_t *image);
 void ST7789_SetRotation(uint8_t rotation);
 void ST7789_FillRect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color);
-void ST7789_DrawPixel(uint16_t x, uint16_t y, uint16_t color);
 /* ---- 文字绘制 ---- */
 /**
  * @brief 在指定位置绘制单个 ASCII 字符（8×16 点阵）
@@ -70,6 +69,8 @@ void ST7789_DrawChar_Scaled(uint16_t x, uint16_t y, char ch,
  */
 void ST7789_DrawString_Scaled(uint16_t x, uint16_t y, const char *str,
                                uint16_t fg_color, uint16_t bg_color, uint8_t scale);
+
+void ST7789_DrawLine(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1, uint16_t color);
 
 /* ---- 颜色常量（RGB565）---- */
 #define ST7789_BLACK    0x0000
