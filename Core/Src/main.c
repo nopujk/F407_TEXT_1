@@ -20,9 +20,9 @@
 #include "main.h"
 #include "adc.h"
 #include "dma.h"
-#include "dsp.h"
 #include "spi.h"
 #include "gpio.h"
+
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "all_head.h"
@@ -96,16 +96,17 @@ int main(void)
   /* USER CODE BEGIN 2 */
   ST7789_Init();
   ST7789_Fill(ST7789_BLACK);
+
   ST7789_DrawString(10, 10, "Hello, World!", ST7789_WHITE, ST7789_BLACK);
+  
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-
-    adc_read();
     lcd_show();
+    HAL_Delay(200);  // 200ms刷新一次
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
