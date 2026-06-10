@@ -21,6 +21,7 @@
 #include "adc.h"
 #include "dma.h"
 #include "spi.h"
+#include "tim.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -93,20 +94,28 @@ int main(void)
   MX_DMA_Init();
   MX_ADC1_Init();
   MX_SPI3_Init();
+  MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
   ST7789_Init();
-  ST7789_Fill(ST7789_BLACK);
+  ST7789_Fill(ST7789_BLACK);//黑色背景
 
-  ST7789_DrawString(10, 10, "Hello, World!", ST7789_WHITE, ST7789_BLACK);
-  
+  ST7789_DrawString(10, 10, "Hello, World!", ST7789_WHITE, ST7789_BLACK);//测试显示
+
+  adc_read(); //adc初始化
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    lcd_show();
-    HAL_Delay(200);  // 200ms刷新一次
+    if (adc_data_ready)
+    {
+      adc_data_ready = 0; // 清除标志
+      lcd_show();         // 刷新显示
+    }
+    HAL_Delay(50); // 200ms刷新一次
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
