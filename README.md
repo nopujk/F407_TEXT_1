@@ -92,21 +92,7 @@ ADC → DMA(M1)
 
 ---
 
-## 系统架构
 
-ADC
-↓
-DMA Double Buffer
-↓
-Ring Buffer
-↓
-FreeRTOS
-├── LCD Task
-├── USB Task
-├── Process Task
-└── System Task
-
----
 
 ## 硬件平台
 
