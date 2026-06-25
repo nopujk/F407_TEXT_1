@@ -261,13 +261,13 @@ static int8_t CDC_Control_FS(uint8_t cmd, uint8_t* pbuf, uint16_t length)
 static int8_t CDC_Receive_FS(uint8_t* Buf, uint32_t *Len)
 {
   /* USER CODE BEGIN 6 */
-    // Buf 是接收到的数据，Len 是长度
-    // 建议放入环形缓冲区，不要在此处理耗时操作
+    // Buf 锟角斤拷锟秸碉拷锟斤拷锟斤拷锟捷ｏ拷Len 锟角筹拷锟斤拷
+    // 锟斤拷锟斤拷锟斤拷牖凤拷位锟斤拷锟斤拷锟斤拷锟斤拷锟揭拷诖舜锟斤拷锟斤拷时锟斤拷锟斤拷
     
-    // 示例：回显
+    // 示锟斤拷锟斤拷锟斤拷锟斤拷
     CDC_Transmit_FS(Buf, *Len);
 
-    //重新准备接收缓冲区
+    //锟斤拷锟斤拷准锟斤拷锟斤拷锟秸伙拷锟斤拷锟斤拷
     USBD_CDC_SetRxBuffer(&hUsbDeviceFS, &Buf[0]);
     USBD_CDC_ReceivePacket(&hUsbDeviceFS);
     return (USBD_OK);
