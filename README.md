@@ -1,4 +1,9 @@
+<img width="4624" height="2080" alt="微信图片_20260822110154_68_43" src="https://github.com/user-attachments/assets/79da3afa-4c2a-40e4-b394-7dd4bdeac683" />
+<img width="4624" height="2080" alt="微信图片_20260822110157_69_43" src="https://github.com/user-attachments/assets/170498c7-97e0-4816-b69e-8e1b60643c97" />
+
+
 # 基于 STM32F407 的实时信号采集与分析平台
+
 
 ## 项目简介
 
@@ -174,3 +179,4 @@ STM32F407 / C / FreeRTOS / ADC / DMA Double Buffer / Ring Buffer / SPI / ST7789 
 * 上位机波形分析软件
 * 多通道扩展
 * 网络数据传输（MQTT）
+
